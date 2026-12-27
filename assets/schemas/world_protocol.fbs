@@ -1,0 +1,82 @@
+namespace proto;
+
+file_identifier "PW03";
+
+struct Vec3f {
+  x: float;
+  y: float;
+  z: float;
+}
+
+struct Vec3d {
+  x: double;
+  y: double;
+  z: double;
+}
+
+struct Color4f {
+  r: float;
+  g: float;
+  b: float;
+  a: float;
+}
+
+struct OrbitData {
+  parent_entity_id: uint32;
+  semi_major_axis: double;
+  eccentricity: double;
+  inclination_deg: double;
+  raan_deg: double;
+  arg_periapsis_deg: double;
+  mean_anomaly_epoch_deg: double;
+  orbital_period_sec: double;
+  body_radius: double;
+}
+
+table CommandPacket {
+  cmd_type: uint32;
+  client_tick: uint64;
+  target_entity_id: uint32;
+  vec3_a: Vec3f;
+  vec3_b: Vec3f;
+  vec3_c: Vec3f;
+  color: Color4f;
+  dvec4_a: [double];
+  dvec4_b: [double];
+  scalar: float;
+  aux_id: uint32;
+  enum_val: uint8;
+  flag: bool;
+  text: string;
+}
+
+table SceneObjectTable {
+  entity_id: uint32;
+  name: string;
+  universe_pos: Vec3d;
+  position: Vec3f;
+  rotation: Vec3f;
+  scale: Vec3f;
+  color: Color4f;
+  s2_cell_id: uint64;
+  state_flags: uint8;
+  body_kind: uint8;
+  orbit: OrbitData;
+}
+
+table SnapshotPacket {
+  tick: uint64;
+  sim_time_sec: double;
+  time_scale: float;
+  paused: bool;
+  processed_commands: uint64;
+  physics_body_count: uint32;
+  last_hit_count: uint32;
+  cam_pos: Vec3f;
+  cam_yaw: float;
+  cam_pitch: float;
+  cam_fov: float;
+  objects: [SceneObjectTable];
+}
+
+root_type SnapshotPacket;

@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-default",
+      "displayName": "Windows Native Build",
+      "description": "使用 Windows 預設微軟編譯器進行主邏輯開發",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "environment": {
+        "VSLANG": "1033"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": {
+          "type": "STRING",
+          "value": "Debug"
+        }
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+
+    {
+      "name": "android-arm64-debug",
+      "displayName": "Android ARM64 Debug",
+      "description": "切換為 Android NDK Clang 交叉編譯",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_NAME": "Android",
+        "CMAKE_SYSTEM_VERSION": "24",
+        "CMAKE_ANDROID_ARCH_ABI": "arm64-v8a",
+        "CMAKE_BUILD_TYPE": {
+          "type": "STRING",
+          "value": "Debug"
+        },
+        "CMAKE_ANDROID_NDK": "C:/android_sdk/ndk/30.0.16248370",
+        "CMAKE_TOOLCHAIN_FILE": "C:/android_sdk/ndk/30.0.16248370/build/cmake/android.toolchain.cmake"
+      }
+    }
+  ]
+}

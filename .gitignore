@@ -1,0 +1,22 @@
+# Build & IDE caches
+/.vs/
+/out/
+/build/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# Local tools & shortcuts
+project_context.txt
+*.lnk
+
+# Proprietary fonts & runtime databases
+assets/fonts/msjh.ttc
+*.db
+*.db-wal
+*.db-shm
+
+# Third-party: keep only compressed archives
+/third_party/*
+!/third_party/*.zip
